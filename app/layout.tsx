@@ -13,12 +13,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "vlayer Playground - HIPAA Compliance Scanner",
-  description: "Try vlayer directly in your browser. Paste your code and instantly see HIPAA compliance issues.",
+  title: "HIPAA scanner playground | vlayer",
+  description: "Paste code and see what a few of the HIPAA scanner’s patterns find in it, in your browser.",
   keywords: ["HIPAA", "compliance", "scanner", "playground", "healthcare", "PHI"],
   openGraph: {
-    title: "vlayer Playground",
-    description: "Interactive HIPAA compliance scanner - try it in your browser",
+    title: "HIPAA scanner playground",
+    description: "Paste code and see what a few of the scanner’s patterns find in it, in your browser.",
     type: "website",
   },
 };

@@ -61,22 +61,16 @@ export default function Playground() {
                 </div>
                 <span className="text-xl font-bold text-white">vlayer</span>
               </a>
-              <span className="text-gray-600">|</span>
-              <span className="text-gray-400">Playground</span>
+              <span className="hidden text-gray-600 sm:inline">|</span>
+              <span className="hidden text-gray-400 sm:inline">Playground</span>
             </div>
 
             <div className="flex items-center gap-4">
               <a
-                href="https://app.vlayer.app"
+                href="https://vlayer.app/scanner"
                 className="text-gray-400 hover:text-white transition-colors text-sm"
               >
-                Dashboard
-              </a>
-              <a
-                href="https://docs.vlayer.app"
-                className="text-gray-400 hover:text-white transition-colors text-sm"
-              >
-                Docs
+                The scanner
               </a>
               <a
                 href="https://github.com/Francosimon53/verification-layer"
@@ -87,12 +81,6 @@ export default function Playground() {
                 </svg>
                 GitHub
               </a>
-              <a
-                href="https://app.vlayer.app/pricing"
-                className="bg-blue-600 text-white px-4 py-1.5 rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors"
-              >
-                Get Pro
-              </a>
             </div>
           </div>
         </div>
@@ -101,7 +89,7 @@ export default function Playground() {
       {/* Example Selector */}
       <div className="border-b border-gray-800 bg-gray-900/30">
         <div className="max-w-[1800px] mx-auto px-4 py-3">
-          <div className="flex items-center gap-4">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
             <span className="text-sm text-gray-500">Try an example:</span>
             <ExampleSelector
               selectedId={selectedExample}
@@ -113,7 +101,7 @@ export default function Playground() {
 
       {/* Main Content */}
       <main className="flex-1 flex">
-        <div className="flex-1 flex max-w-[1800px] mx-auto w-full">
+        <div className="flex-1 flex flex-col lg:flex-row max-w-[1800px] mx-auto w-full">
           {/* Editor Panel */}
           <div className="flex-1 p-4 flex flex-col min-w-0">
             <div className="flex items-center justify-between mb-3">
@@ -139,7 +127,7 @@ export default function Playground() {
                 )}
               </div>
             </div>
-            <div className="flex-1 min-h-[500px]">
+            <div className="h-[360px] lg:h-auto lg:flex-1 lg:min-h-[500px]">
               <CodeEditor
                 value={code}
                 onChange={setCode}
@@ -149,7 +137,7 @@ export default function Playground() {
           </div>
 
           {/* Results Panel */}
-          <div className="w-96 p-4 flex flex-col border-l border-gray-800">
+          <div className="w-full p-4 flex flex-col border-t border-gray-800 lg:w-96 lg:border-t-0 lg:border-l">
             <FindingsPanel
               findings={findings}
               onFindingClick={handleFindingClick}
@@ -161,13 +149,13 @@ export default function Playground() {
       {/* Footer */}
       <footer className="border-t border-gray-800 bg-gray-900/30">
         <div className="max-w-[1800px] mx-auto px-4 py-4">
-          <div className="flex items-center justify-between text-sm text-gray-500">
+          <div className="flex flex-col gap-1 text-sm text-gray-500 sm:flex-row sm:items-center sm:justify-between">
             <p>
-              This is a browser-based demo. For full scanning capabilities,{' '}
-              <a href="https://www.npmjs.com/package/verification-layer" className="text-blue-400 hover:underline">
-                install the CLI
-              </a>
-              .
+              This demo checks a few patterns.{' '}
+              <a href="https://vlayer.app/scanner" className="text-blue-400 hover:underline">
+                The full scanner
+              </a>{' '}
+              is free and runs on your computer.
             </p>
             <p>
               Made with care for healthcare developers

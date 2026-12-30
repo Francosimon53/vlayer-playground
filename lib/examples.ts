@@ -3,7 +3,6 @@ export interface Example {
   name: string;
   description: string;
   code: string;
-  expectedFindings: number;
 }
 
 export const examples: Example[] = [
@@ -11,7 +10,6 @@ export const examples: Example[] = [
     id: 'phi-exposure',
     name: 'PHI Exposure',
     description: 'Code with hardcoded patient data',
-    expectedFindings: 4,
     code: `// Patient service with PHI issues
 const patientData = {
   name: "John Doe",
@@ -37,7 +35,6 @@ async function getPatientRecord(id) {
     id: 'weak-encryption',
     name: 'Weak Encryption',
     description: 'Insecure cryptographic practices',
-    expectedFindings: 5,
     code: `import crypto from 'crypto';
 
 // HIPAA Violation: MD5 is cryptographically broken
@@ -68,7 +65,6 @@ function generateToken() {
     id: 'access-control',
     name: 'Access Control Issues',
     description: 'Authentication and authorization problems',
-    expectedFindings: 5,
     code: `import express from 'express';
 import cors from 'cors';
 
@@ -105,7 +101,6 @@ app.get('/api/medical-records', async (req, res) => {
     id: 'data-retention',
     name: 'Data Retention Issues',
     description: 'Improper data lifecycle management',
-    expectedFindings: 3,
     code: `// HIPAA requires 6-year retention of PHI
 
 // HIPAA Violation: Hard delete of patient records
@@ -134,14 +129,13 @@ const schema = \`
 \`;`,
   },
   {
-    id: 'compliant',
-    name: 'Compliant Code',
-    description: 'Example of HIPAA-compliant patterns',
-    expectedFindings: 0,
+    id: 'safer',
+    name: 'Safer Code',
+    description: 'Patterns in which the demo finds nothing',
     code: `import crypto from 'crypto';
 import { auditLog } from './audit';
 
-// HIPAA Compliant: Strong encryption
+// Strong encryption
 function encryptPHI(data: string, key: Buffer): EncryptedData {
   const iv = crypto.randomBytes(16);
   const cipher = crypto.createCipheriv('aes-256-gcm', key, iv);
@@ -156,13 +150,13 @@ function encryptPHI(data: string, key: Buffer): EncryptedData {
   };
 }
 
-// HIPAA Compliant: Proper password hashing
+// Proper password hashing
 async function hashPassword(password: string): Promise<string> {
   const salt = await bcrypt.genSalt(12);
   return bcrypt.hash(password, salt);
 }
 
-// HIPAA Compliant: Audit logging for PHI access
+// Audit logging for PHI access
 async function getPatient(id: string, userId: string) {
   const patient = await db.patients.findById(id);
 
@@ -177,11 +171,11 @@ async function getPatient(id: string, userId: string) {
   return patient;
 }
 
-// HIPAA Compliant: HTTPS and environment variables
+// HTTPS and environment variables
 const API_URL = process.env.API_URL; // https://...
 const API_KEY = process.env.API_KEY;
 
-// HIPAA Compliant: Role-based access control
+// Role-based access control
 function hasAccess(user: User, permission: string): boolean {
   return user.roles.some(role =>
     permissions[role]?.includes(permission)
