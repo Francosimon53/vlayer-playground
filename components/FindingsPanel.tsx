@@ -61,8 +61,10 @@ export default function FindingsPanel({ findings, onFindingClick }: FindingsPane
                 d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
               />
             </svg>
-            <p className="text-lg font-medium text-green-400">No issues found!</p>
-            <p className="text-sm text-gray-500 mt-1">Your code looks HIPAA compliant</p>
+            <p className="text-lg font-medium text-green-400">Nothing found</p>
+            <p className="text-sm text-gray-400 mt-1 text-center">
+              This demo checks a few patterns. It can&apos;t tell whether code complies with HIPAA.
+            </p>
           </div>
         ) : (
           <div className="divide-y divide-gray-800">

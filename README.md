@@ -1,35 +1,10 @@
-# vlayer Playground
+# HIPAA scanner playground
 
-Interactive web-based playground for trying vlayer HIPAA compliance scanning without installing anything.
+A page to try a few patterns of [verification-layer](https://github.com/Francosimon53/verification-layer), the open-source HIPAA scanner, without installing anything: paste code and see what they find. It runs in the browser.
 
-**Live Demo:** https://play.vlayer.app (or your Vercel deployment URL)
+It is a demo. The full scanner has more than a hundred rules and runs on your computer. Finding nothing here does not mean that the code complies with HIPAA.
 
-## Features
-
-- 🎨 **Monaco Editor** - Full-featured code editor with syntax highlighting
-- 🔍 **Real-time Scanning** - Instant HIPAA compliance feedback as you type
-- 📝 **Example Code** - Pre-loaded examples demonstrating common HIPAA violations
-- 🎯 **Interactive Findings** - Click on findings to see detailed remediation guidance
-- 📊 **Severity Badges** - Color-coded severity levels (Critical, High, Medium, Low)
-- 🚀 **Zero Install** - Try vlayer directly in your browser
-
-## About vlayer
-
-vlayer is a CLI tool and platform that scans codebases for HIPAA compliance issues:
-
-- **163+ detection rules** across 12 categories
-- **HIPAA 2026 ready** - Covers all 15 new cybersecurity requirements
-- **Compliance scoring** - Track your 0-100 HIPAA readiness score
-- **Training module** - 10 modules, 45+ questions, verifiable certificates
-- **Pro dashboard** - Historical scans, team management, PDF reports
-
-## Links
-
-- **Landing:** [vlayer.app](https://vlayer.app)
-- **Dashboard:** [app.vlayer.app](https://app.vlayer.app)
-- **Documentation:** [docs.vlayer.app](https://docs.vlayer.app)
-- **GitHub:** [github.com/Francosimon53/verification-layer](https://github.com/Francosimon53/verification-layer)
-- **npm:** [npmjs.com/package/verification-layer](https://www.npmjs.com/package/verification-layer)
+**Live:** [play.vlayer.app](https://play.vlayer.app) · **The scanner:** [vlayer.app/scanner](https://vlayer.app/scanner)
 
 ## Development
 
@@ -71,5 +46,4 @@ MIT License - see [LICENSE](LICENSE) for details.
 ## Contact
 
 - **General:** [hello@vlayer.app](mailto:hello@vlayer.app)
-- **Sales:** [sales@vlayer.app](mailto:sales@vlayer.app)
 - **Support:** [GitHub Issues](https://github.com/Francosimon53/verification-layer/issues)

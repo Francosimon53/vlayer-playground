@@ -1,6 +1,10 @@
 'use client';
 
 import { examples, Example } from '@/lib/examples';
+import { scanCode } from '@/lib/scanner';
+
+/** What the demo really finds in each example. */
+const FOUND = new Map(examples.map(({ id, code }) => [id, scanCode(code).length]));
 
 interface ExampleSelectorProps {
   selectedId: string;
@@ -21,16 +25,9 @@ export default function ExampleSelector({ selectedId, onSelect }: ExampleSelecto
           }`}
         >
           {example.name}
-          {example.expectedFindings > 0 && (
-            <span className="ml-2 px-1.5 py-0.5 bg-red-500/20 text-red-400 rounded text-xs">
-              {example.expectedFindings}
-            </span>
-          )}
-          {example.expectedFindings === 0 && (
-            <span className="ml-2 px-1.5 py-0.5 bg-green-500/20 text-green-400 rounded text-xs">
-              ✓
-            </span>
-          )}
+          <span className="ml-2 px-1.5 py-0.5 bg-red-500/20 text-red-300 rounded text-xs">
+            {FOUND.get(example.id)}
+          </span>
         </button>
       ))}
     </div>
